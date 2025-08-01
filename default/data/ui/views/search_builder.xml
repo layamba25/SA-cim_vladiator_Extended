@@ -1,0 +1,489 @@
+<form script="js/main.js" stylesheet="css/data-explorer.css,css/search-builder.css" version="1.1">
+  <label>Search Builder - CIM Data Explorer</label>
+  <description>Interactive search builder for CIM data model exploration</description>
+  
+  <!-- Search Builder Interface -->
+  <row>
+    <panel>
+      <title>Interactive Search Builder</title>
+      <html>
+        <div class="search-builder-container">
+          <!-- Query Construction Area -->
+          <div class="query-builder">
+            <h3>Query Construction</h3>
+            
+            <!-- Base Search -->
+            <div class="builder-section">
+              <label>Base Search:</label>
+              <select id="base-search-type" class="form-control">
+                <option value="datamodel">Data Model</option>
+                <option value="index">Index Search</option>
+                <option value="saved">Saved Search</option>
+              </select>
+            </div>
+            
+            <!-- Data Model Selection -->
+            <div class="builder-section" id="datamodel-section">
+              <label>Data Model:</label>
+              <select id="search-datamodel-selector" class="form-control">
+                <option value="">Select data model...</option>
+              </select>
+            </div>
+            
+            <!-- Field Selection -->
+            <div class="builder-section">
+              <label>Fields to Include:</label>
+              <div class="field-selector-grid" id="field-selector-grid">
+                <!-- Fields will be populated dynamically -->
+              </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="builder-section">
+              <label>Filters:</label>
+              <div id="filters-container">
+                <button id="add-filter-btn" class="btn btn-outline">Add Filter</button>
+              </div>
+            </div>
+            
+            <!-- Statistical Operations -->
+            <div class="builder-section">
+              <label>Statistical Operations:</label>
+              <select id="stats-operation" class="form-control">
+                <option value="">None</option>
+                <option value="count">Count</option>
+                <option value="timechart">Time Chart</option>
+                <option value="top">Top Values</option>
+                <option value="rare">Rare Values</option>
+                <option value="stats">Custom Stats</option>
+              </select>
+            </div>
+            
+            <!-- Sort Options -->
+            <div class="builder-section">
+              <label>Sort By:</label>
+              <div class="sort-controls">
+                <input type="text" id="sort-field" placeholder="Field name" class="form-control" />
+                <select id="sort-direction" class="form-control">
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Limit -->
+            <div class="builder-section">
+              <label>Result Limit:</label>
+              <input type="number" id="result-limit" value="1000" min="1" max="50000" class="form-control" />
+            </div>
+          </div>
+          
+          <!-- Generated Query Display -->
+          <div class="query-preview">
+            <h3>Generated Query</h3>
+            <div class="query-display">
+              <textarea id="generated-query" class="query-textarea" readonly>Select options above to build your search query</textarea>
+              <div class="query-actions">
+                <button id="copy-query-btn" class="btn btn-outline">Copy Query</button>
+                <button id="validate-query-btn" class="btn btn-outline">Validate</button>
+                <button id="execute-builder-search-btn" class="btn btn-primary">Execute Search</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Search Templates -->
+  <row>
+    <panel>
+      <title>Search Templates</title>
+      <html>
+        <div class="templates-container">
+          <h3>Quick Start Templates</h3>
+          <div class="template-grid">
+            <div class="template-card" data-template="basic-field-analysis">
+              <h4>Basic Field Analysis</h4>
+              <p>Analyze field coverage and distribution for a data model</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+            
+            <div class="template-card" data-template="compliance-check">
+              <h4>CIM Compliance Check</h4>
+              <p>Validate CIM compliance for required and recommended fields</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+            
+            <div class="template-card" data-template="time-analysis">
+              <h4>Time-based Analysis</h4>
+              <p>Analyze data patterns over time with time chart visualization</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+            
+            <div class="template-card" data-template="top-values">
+              <h4>Top Values Analysis</h4>
+              <p>Find the most common values for specific fields</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+            
+            <div class="template-card" data-template="field-validation">
+              <h4>Field Validation</h4>
+              <p>Validate field values against expected patterns and formats</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+            
+            <div class="template-card" data-template="data-quality">
+              <h4>Data Quality Assessment</h4>
+              <p>Comprehensive data quality analysis and reporting</p>
+              <button class="btn btn-primary">Use Template</button>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Search Results -->
+  <row>
+    <panel>
+      <title>Search Results</title>
+      <html>
+        <div id="search-builder-results" class="results-container">
+          <div class="results-placeholder">
+            <p>Build and execute a search to view results here</p>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Search History -->
+  <row>
+    <panel>
+      <title>Search History</title>
+      <html>
+        <div class="search-history-container">
+          <div class="history-controls">
+            <button id="clear-history-btn" class="btn btn-outline">Clear History</button>
+            <button id="export-history-btn" class="btn btn-outline">Export History</button>
+          </div>
+          <div id="search-history-list" class="history-list">
+            <!-- Search history items will be populated here -->
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- JavaScript for Search Builder functionality -->
+  <row>
+    <panel>
+      <html>
+        <script type="text/javascript">
+          require([
+            'jquery',
+            'splunkjs/mvc/simplexml/ready!'
+          ], function($, Ready) {
+            
+            let currentFilters = [];
+            
+            // Initialize search builder
+            function initializeSearchBuilder() {
+              // Load data models
+              if (window.dataExplorerApp) {
+                window.dataExplorerApp.dataModelManager.loadDataModels().then(function(models) {
+                  const selector = $('#search-datamodel-selector');
+                  selector.empty().append('<option value="">Select data model...</option>');
+                  models.forEach(function(model) {
+                    selector.append(`<option value="${model.title}">${model.title}</option>`);
+                  });
+                });
+              }
+              
+              updateGeneratedQuery();
+            }
+            
+            // Update the generated query display
+            function updateGeneratedQuery() {
+              const baseType = $('#base-search-type').val();
+              const dataModel = $('#search-datamodel-selector').val();
+              const selectedFields = getSelectedFields();
+              const statsOp = $('#stats-operation').val();
+              const sortField = $('#sort-field').val();
+              const sortDir = $('#sort-direction').val();
+              const limit = $('#result-limit').val();
+              
+              let query = '';
+              
+              if (baseType === 'datamodel' && dataModel) {
+                query = `| datamodel ${dataModel}`;
+                
+                // Add field selection
+                if (selectedFields.length > 0) {
+                  query += ` | fields ${selectedFields.join(', ')}`;
+                }
+                
+                // Add filters
+                if (currentFilters.length > 0) {
+                  const filterString = currentFilters.map(filter => {
+                    return `${filter.field}${filter.operator}"${filter.value}"`;
+                  }).join(' AND ');
+                  query += ` | search ${filterString}`;
+                }
+                
+                // Add statistical operations
+                if (statsOp === 'count') {
+                  query += ' | stats count';
+                } else if (statsOp === 'timechart') {
+                  query += ' | timechart span=1h count';
+                } else if (statsOp === 'top') {
+                  const topField = selectedFields[0] || '_time';
+                  query += ` | top limit=10 ${topField}`;
+                } else if (statsOp === 'rare') {
+                  const rareField = selectedFields[0] || '_time';
+                  query += ` | rare limit=10 ${rareField}`;
+                }
+                
+                // Add sorting
+                if (sortField) {
+                  const direction = sortDir === 'desc' ? '-' : '';
+                  query += ` | sort ${direction}${sortField}`;
+                }
+                
+                // Add limit
+                if (!statsOp && limit) {
+                  query += ` | head ${limit}`;
+                }
+              } else {
+                query = 'Select a data model to build your search';
+              }
+              
+              $('#generated-query').val(query);
+            }
+            
+            // Get selected fields from the grid
+            function getSelectedFields() {
+              const selected = [];
+              $('#field-selector-grid input:checked').each(function() {
+                selected.push($(this).val());
+              });
+              return selected;
+            }
+            
+            // Add a new filter
+            function addFilter() {
+              const filterId = 'filter-' + Date.now();
+              const filterHtml = `
+                <div class="filter-row" id="${filterId}">
+                  <select class="filter-field form-control">
+                    <option value="">Select field...</option>
+                  </select>
+                  <select class="filter-operator form-control">
+                    <option value="=">=</option>
+                    <option value="!="!=</option>
+                    <option value="LIKE">contains</option>
+                    <option value="NOT LIKE">does not contain</option>
+                  </select>
+                  <input type="text" class="filter-value form-control" placeholder="Value" />
+                  <button class="btn btn-outline remove-filter-btn" data-filter-id="${filterId}">Remove</button>
+                </div>
+              `;
+              
+              $('#filters-container').append(filterHtml);
+              updateFilterFields();
+            }
+            
+            // Update filter field options based on selected data model
+            function updateFilterFields() {
+              if (window.dataExplorerApp) {
+                const dataModel = $('#search-datamodel-selector').val();
+                if (dataModel) {
+                  window.dataExplorerApp.dataModelManager.getDataModelFields(dataModel).then(function(fields) {
+                    $('.filter-field').each(function() {
+                      const current = $(this).val();
+                      $(this).empty().append('<option value="">Select field...</option>');
+                      fields.forEach(function(field) {
+                        const selected = field.name === current ? 'selected' : '';
+                        $(this).append(`<option value="${field.name}" ${selected}>${field.displayName || field.name}</option>`);
+                      }.bind(this));
+                    });
+                  });
+                }
+              }
+            }
+            
+            // Load template into search builder
+            function loadTemplate(templateName) {
+              const templates = {
+                'basic-field-analysis': {
+                  statsOp: '',
+                  limit: 1000,
+                  description: 'Basic field analysis template'
+                },
+                'compliance-check': {
+                  statsOp: 'count',
+                  limit: 0,
+                  description: 'CIM compliance validation template'
+                },
+                'time-analysis': {
+                  statsOp: 'timechart',
+                  limit: 0,
+                  description: 'Time-based analysis template'
+                },
+                'top-values': {
+                  statsOp: 'top',
+                  limit: 0,
+                  description: 'Top values analysis template'
+                }
+              };
+              
+              const template = templates[templateName];
+              if (template) {
+                $('#stats-operation').val(template.statsOp);
+                $('#result-limit').val(template.limit);
+                updateGeneratedQuery();
+              }
+            }
+            
+            // Event listeners
+            $('#search-datamodel-selector').on('change', function() {
+              const dataModel = $(this).val();
+              if (dataModel && window.dataExplorerApp) {
+                // Load fields for the selected data model
+                window.dataExplorerApp.dataModelManager.getDataModelFields(dataModel).then(function(fields) {
+                  const grid = $('#field-selector-grid');
+                  grid.empty();
+                  
+                  fields.forEach(function(field) {
+                    const fieldHtml = `
+                      <div class="field-checkbox-item">
+                        <input type="checkbox" id="field-${field.name}" value="${field.name}" />
+                        <label for="field-${field.name}">${field.displayName || field.name}</label>
+                        <span class="field-type-badge">${field.type}</span>
+                      </div>
+                    `;
+                    grid.append(fieldHtml);
+                  });
+                });
+              }
+              updateGeneratedQuery();
+              updateFilterFields();
+            });
+            
+            // Update query when any control changes
+            $('#base-search-type, #stats-operation, #sort-field, #sort-direction, #result-limit').on('change', updateGeneratedQuery);
+            
+            $(document).on('change', '#field-selector-grid input', updateGeneratedQuery);
+            $(document).on('change', '.filter-field, .filter-operator', function() {
+              updateFilters();
+              updateGeneratedQuery();
+            });
+            $(document).on('input', '.filter-value', function() {
+              updateFilters();
+              updateGeneratedQuery();
+            });
+            
+            // Add filter button
+            $('#add-filter-btn').on('click', addFilter);
+            
+            // Remove filter button
+            $(document).on('click', '.remove-filter-btn', function() {
+              const filterId = $(this).data('filter-id');
+              $('#' + filterId).remove();
+              updateFilters();
+              updateGeneratedQuery();
+            });
+            
+            // Template buttons
+            $('.template-card button').on('click', function() {
+              const templateName = $(this).closest('.template-card').data('template');
+              loadTemplate(templateName);
+            });
+            
+            // Copy query button
+            $('#copy-query-btn').on('click', function() {
+              const query = $('#generated-query').val();
+              navigator.clipboard.writeText(query).then(function() {
+                alert('Query copied to clipboard!');
+              });
+            });
+            
+            // Execute search button
+            $('#execute-builder-search-btn').on('click', function() {
+              const query = $('#generated-query').val();
+              if (query && query !== 'Select a data model to build your search') {
+                // Execute the search using the main search engine
+                if (window.dataExplorerApp) {
+                  window.dataExplorerApp.searchEngine.executeSearch('search-builder', query).then(function(results) {
+                    displaySearchResults(results);
+                  }).catch(function(error) {
+                    alert('Search failed: ' + error.error);
+                  });
+                }
+              }
+            });
+            
+            // Update current filters array
+            function updateFilters() {
+              currentFilters = [];
+              $('.filter-row').each(function() {
+                const field = $(this).find('.filter-field').val();
+                const operator = $(this).find('.filter-operator').val();
+                const value = $(this).find('.filter-value').val();
+                
+                if (field && operator && value) {
+                  currentFilters.push({ field, operator, value });
+                }
+              });
+            }
+            
+            // Display search results
+            function displaySearchResults(results) {
+              const container = $('#search-builder-results');
+              container.empty();
+              
+              if (results.results && results.results.length > 0) {
+                const tableHtml = generateResultsTable(results.results);
+                container.html(`
+                  <h4>Search Results (${results.total} records)</h4>
+                  <div class="table-container">${tableHtml}</div>
+                `);
+              } else {
+                container.html('<div class="results-placeholder"><p>No results found</p></div>');
+              }
+            }
+            
+            // Generate results table HTML
+            function generateResultsTable(results) {
+              if (!results || results.length === 0) return '';
+              
+              let html = '<table class="results-table"><thead><tr>';
+              
+              // Generate headers
+              Object.keys(results[0]).forEach(function(key) {
+                html += `<th>${key}</th>`;
+              });
+              html += '</tr></thead><tbody>';
+              
+              // Generate rows
+              results.forEach(function(row) {
+                html += '<tr>';
+                Object.values(row).forEach(function(value) {
+                  html += `<td>${value || ''}</td>`;
+                });
+                html += '</tr>';
+              });
+              
+              html += '</tbody></table>';
+              return html;
+            }
+            
+            // Initialize when ready
+            initializeSearchBuilder();
+          });
+        </script>
+      </html>
+    </panel>
+  </row>
+</form>

@@ -1,0 +1,818 @@
+/**
+ * SA-cim_vladiator_Extended - Advanced Charts CSS
+ * Version: 2.0.0
+ * Author: hire.vladimir@gmail.com
+ *
+ * Professional styling for advanced D3.js visualizations including
+ * time series, network diagrams, treemaps, and correlation matrices.
+ */
+
+/* ===== BASE CHART STYLING ===== */
+
+.advanced-chart {
+  background: var(--chart-background, #ffffff);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+.advanced-chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Chart titles */
+.chart-title {
+  font-weight: 600;
+  font-size: 16px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+/* ===== THEME VARIATIONS ===== */
+
+.advanced-chart.default-theme {
+  --chart-background: #ffffff;
+  --chart-text: #2c3e50;
+  --chart-grid: #ecf0f1;
+  --chart-primary: #3498db;
+  --chart-secondary: #2ecc71;
+  --chart-accent: #e74c3c;
+}
+
+.advanced-chart.dark-theme {
+  --chart-background: #2c3e50;
+  --chart-text: #ecf0f1;
+  --chart-grid: #34495e;
+  --chart-primary: #5dade2;
+  --chart-secondary: #58d68d;
+  --chart-accent: #ec7063;
+}
+
+.advanced-chart.professional-theme {
+  --chart-background: #ffffff;
+  --chart-text: #404040;
+  --chart-grid: #d9d9d9;
+  --chart-primary: #1f4e79;
+  --chart-secondary: #70ad47;
+  --chart-accent: #c5504b;
+}
+
+/* ===== TIME SERIES STYLING ===== */
+
+.time-series-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.main-chart-area {
+  position: relative;
+}
+
+.focus-chart-area {
+  opacity: 0.7;
+}
+
+.time-series-line {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.series-line {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 0.2s ease;
+}
+
+.series-line:hover {
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.3));
+}
+
+.series-point {
+  fill: inherit;
+  stroke: #fff;
+  stroke-width: 1px;
+  transition: r 0.2s ease;
+}
+
+.series-point:hover {
+  r: 6px;
+  stroke-width: 2px;
+}
+
+.data-point {
+  fill: var(--chart-accent);
+  stroke: #fff;
+  stroke-width: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.data-point:hover {
+  r: 6px;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Grid lines */
+.grid line {
+  stroke: var(--chart-grid);
+  stroke-opacity: 0.3;
+  shape-rendering: crispEdges;
+}
+
+.grid path {
+  stroke-width: 0;
+}
+
+.horizontal-grid line {
+  stroke-dasharray: 2, 2;
+}
+
+.vertical-grid line {
+  stroke-dasharray: 1, 3;
+}
+
+/* Axes */
+.x-axis, .y-axis, .focus-x-axis {
+  font-size: 11px;
+}
+
+.x-axis text, .y-axis text, .focus-x-axis text {
+  fill: var(--chart-text);
+}
+
+.x-axis path, .y-axis path, .focus-x-axis path {
+  stroke: var(--chart-grid);
+  shape-rendering: crispEdges;
+}
+
+.y-axis-label {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--chart-text);
+}
+
+/* Brush */
+.brush .extent {
+  fill: var(--chart-primary);
+  fill-opacity: 0.3;
+  stroke: var(--chart-primary);
+}
+
+.brush .resize {
+  fill: var(--chart-primary);
+  stroke: var(--chart-primary);
+}
+
+/* Crosshair */
+.crosshair {
+  pointer-events: none;
+}
+
+.crosshair-line {
+  stroke: var(--chart-accent);
+  stroke-width: 1px;
+  stroke-dasharray: 3, 3;
+}
+
+/* Interactive overlay */
+.interactive-overlay {
+  fill: none;
+  pointer-events: all;
+}
+
+/* Legend */
+.legend {
+  font-size: 12px;
+}
+
+.legend-item {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.legend-item:hover {
+  opacity: 0.8;
+}
+
+.legend-item rect {
+  stroke: #fff;
+  stroke-width: 1px;
+}
+
+.legend-item text {
+  fill: var(--chart-text);
+  dominant-baseline: middle;
+}
+
+/* ===== NETWORK DIAGRAM STYLING ===== */
+
+.network-chart-area {
+  cursor: grab;
+}
+
+.network-chart-area:active {
+  cursor: grabbing;
+}
+
+.network-link {
+  stroke-opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+.network-link:hover {
+  stroke-opacity: 1;
+  stroke-width: 3px !important;
+}
+
+.network-node {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.network-node:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.3));
+}
+
+.network-node circle,
+.network-node rect,
+.network-node polygon {
+  transition: all 0.2s ease;
+}
+
+.network-node:hover circle,
+.network-node:hover rect,
+.network-node:hover polygon {
+  stroke-width: 3px;
+}
+
+.node-label {
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--chart-text);
+  text-anchor: middle;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.dark-theme .node-label {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Network controls */
+.network-controls rect {
+  transition: all 0.2s ease;
+}
+
+.network-controls rect:hover {
+  fill-opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.network-controls text {
+  pointer-events: none;
+  font-weight: 500;
+}
+
+/* Network legend */
+.network-legend .legend-item {
+  transition: opacity 0.2s ease;
+}
+
+.network-legend .legend-item:hover {
+  opacity: 0.7;
+}
+
+/* Minimap */
+.minimap {
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.minimap:hover {
+  opacity: 1;
+}
+
+.minimap rect {
+  fill: var(--chart-background);
+  stroke: var(--chart-grid);
+}
+
+/* ===== TREEMAP STYLING ===== */
+
+.treemap-area {
+  font-family: inherit;
+}
+
+.cell {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cell:hover {
+  stroke-width: 2px !important;
+  filter: brightness(1.1);
+}
+
+.cell rect {
+  transition: all 0.2s ease;
+}
+
+.cell text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.cell .cell-label {
+  font-weight: 600;
+}
+
+.cell .cell-value {
+  font-size: 9px;
+  opacity: 0.9;
+}
+
+/* ===== CORRELATION MATRIX STYLING ===== */
+
+.correlation-area {
+  font-family: inherit;
+}
+
+.correlation-cell {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.correlation-cell:hover {
+  stroke-width: 2px !important;
+  filter: brightness(1.1);
+}
+
+.correlation-label {
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--chart-text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.correlation-value {
+  font-size: 9px;
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.x-labels .correlation-label {
+  text-anchor: start;
+  transform: rotate(-45deg);
+}
+
+.y-labels .correlation-label {
+  text-anchor: end;
+}
+
+/* ===== RADAR CHART STYLING ===== */
+
+.radar-area {
+  font-family: inherit;
+}
+
+.radar-grid {
+  fill: none;
+  stroke: var(--chart-grid);
+  stroke-width: 1px;
+}
+
+.radar-grid-label {
+  font-size: 10px;
+  fill: var(--chart-text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.radar-axis {
+  stroke: var(--chart-grid);
+  stroke-width: 1px;
+}
+
+.radar-axis-label {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--chart-text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.radar-area-path {
+  fill-opacity: 0.3;
+  stroke-width: 2px;
+  transition: all 0.2s ease;
+}
+
+.radar-area-path:hover {
+  fill-opacity: 0.5;
+  stroke-width: 3px;
+}
+
+.radar-point {
+  fill: inherit;
+  stroke: #fff;
+  stroke-width: 2px;
+  transition: all 0.2s ease;
+}
+
+.radar-point:hover {
+  r: 6px;
+  stroke-width: 3px;
+}
+
+/* ===== TOOLTIPS ===== */
+
+.chart-tooltip,
+.time-series-tooltip,
+.network-tooltip {
+  position: absolute;
+  background: var(--chart-background);
+  border: 1px solid var(--chart-grid);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--chart-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 1000;
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+.chart-tooltip::before,
+.time-series-tooltip::before,
+.network-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid var(--chart-background);
+}
+
+.tooltip-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.tooltip-content {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.tooltip-metric {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 0;
+}
+
+.tooltip-metric-name {
+  color: var(--chart-text);
+  opacity: 0.8;
+}
+
+.tooltip-metric-value {
+  font-weight: 500;
+  color: var(--chart-primary);
+}
+
+/* ===== CHART CONTAINERS ===== */
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: var(--chart-background);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.chart-container.large {
+  height: 600px;
+}
+
+.chart-container.small {
+  height: 300px;
+}
+
+.chart-header {
+  padding: 15px 20px 10px;
+  border-bottom: 1px solid var(--chart-grid);
+  background: linear-gradient(135deg, var(--chart-background) 0%, rgba(52, 152, 219, 0.05) 100%);
+}
+
+.chart-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--chart-text);
+}
+
+.chart-header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--chart-text);
+  opacity: 0.7;
+}
+
+.chart-content {
+  padding: 15px;
+  height: calc(100% - 80px);
+}
+
+/* Chart loading states */
+.chart-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--chart-text);
+  opacity: 0.6;
+}
+
+.chart-loading::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--chart-grid);
+  border-top-color: var(--chart-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Chart error states */
+.chart-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--chart-accent);
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+.chart-error::before {
+  content: '⚠';
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 1200px) {
+  .advanced-chart {
+    font-size: 12px;
+  }
+  
+  .chart-title {
+    font-size: 14px;
+  }
+  
+  .node-label {
+    font-size: 9px;
+  }
+  
+  .correlation-label {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    height: 300px;
+    margin-bottom: 15px;
+  }
+  
+  .chart-header {
+    padding: 10px 15px 8px;
+  }
+  
+  .chart-header h3 {
+    font-size: 14px;
+  }
+  
+  .chart-header p {
+    font-size: 12px;
+  }
+  
+  .chart-content {
+    padding: 10px;
+    height: calc(100% - 60px);
+  }
+  
+  .advanced-chart {
+    font-size: 11px;
+  }
+  
+  .chart-title {
+    font-size: 13px;
+  }
+  
+  .legend {
+    font-size: 10px;
+  }
+  
+  .node-label {
+    font-size: 8px;
+  }
+  
+  .network-controls rect {
+    width: 60px;
+    height: 20px;
+  }
+  
+  .network-controls text {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    height: 250px;
+  }
+  
+  .chart-header h3 {
+    font-size: 13px;
+  }
+  
+  .chart-header p {
+    display: none;
+  }
+  
+  .advanced-chart {
+    font-size: 10px;
+  }
+  
+  .chart-title {
+    font-size: 12px;
+  }
+  
+  .tooltip {
+    font-size: 10px;
+    max-width: 200px;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .advanced-chart *,
+  .chart-container *,
+  .network-node,
+  .series-line,
+  .data-point,
+  .correlation-cell,
+  .radar-area-path {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .advanced-chart {
+    border: 2px solid var(--chart-text);
+  }
+  
+  .network-link,
+  .series-line,
+  .radar-grid {
+    stroke-width: 2px;
+  }
+  
+  .chart-tooltip,
+  .time-series-tooltip,
+  .network-tooltip {
+    border-width: 2px;
+    box-shadow: none;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+  .advanced-chart {
+    box-shadow: none;
+    border: 1px solid #000;
+    page-break-inside: avoid;
+  }
+  
+  .chart-tooltip,
+  .time-series-tooltip,
+  .network-tooltip,
+  .network-controls,
+  .minimap {
+    display: none !important;
+  }
+  
+  .chart-container {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
+
+/* ===== DARK MODE SPECIFIC ADJUSTMENTS ===== */
+
+.dark-theme .chart-loading::before {
+  border-color: var(--chart-grid);
+  border-top-color: var(--chart-primary);
+}
+
+.dark-theme .chart-container {
+  background: var(--chart-background);
+  border: 1px solid var(--chart-grid);
+}
+
+.dark-theme .chart-header {
+  background: linear-gradient(135deg, var(--chart-background) 0%, rgba(93, 173, 226, 0.1) 100%);
+  border-bottom-color: var(--chart-grid);
+}
+
+/* ===== ANIMATION KEYFRAMES ===== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply animations to chart elements */
+.advanced-chart {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.chart-container {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.legend-item {
+  animation: slideInFromLeft 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.legend-item:nth-child(1) { animation-delay: 0.1s; }
+.legend-item:nth-child(2) { animation-delay: 0.2s; }
+.legend-item:nth-child(3) { animation-delay: 0.3s; }
+.legend-item:nth-child(4) { animation-delay: 0.4s; }
+.legend-item:nth-child(5) { animation-delay: 0.5s; }

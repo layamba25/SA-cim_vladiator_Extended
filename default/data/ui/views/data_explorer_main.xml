@@ -1,0 +1,309 @@
+<form script="js/main.js" stylesheet="css/data-explorer.css,table_decorations.css" version="1.1">
+  <label>CIM Data Explorer - SA-cim_vladiator Extended</label>
+  <description>Comprehensive CIM data model exploration and compliance validation tool</description>
+  
+  <!-- Error Container -->
+  <row>
+    <panel>
+      <html>
+        <div id="error-container"></div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Main Header -->
+  <row>
+    <panel>
+      <html>
+        <div class="data-explorer-header">
+          <h1 class="data-explorer-title">CIM Data Explorer</h1>
+          <p class="data-explorer-subtitle">Explore, analyze, and validate Common Information Model (CIM) compliance across your data models</p>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Main Content Area -->
+  <row>
+    <panel>
+      <html>
+        <div class="data-explorer-main">
+          <!-- Sidebar Controls -->
+          <div class="data-explorer-sidebar">
+            <!-- Data Model Selection -->
+            <div class="data-model-section">
+              <h3 class="section-title">Data Model Selection</h3>
+              <select id="data-model-selector" class="data-model-selector">
+                <option value="">Select a data model...</option>
+              </select>
+              <div id="data-model-info" class="data-model-info" style="display: none;">
+                <strong>Model Details:</strong>
+                <div id="model-description"></div>
+                <div id="model-field-count"></div>
+              </div>
+            </div>
+            
+            <!-- Field Selection -->
+            <div class="field-selector-section">
+              <h3 class="section-title">Field Selection</h3>
+              <input type="text" id="field-search" class="field-search" placeholder="Search fields..." />
+              <div id="field-list" class="field-list">
+                <div class="text-center text-muted">Select a data model to view fields</div>
+              </div>
+            </div>
+            
+            <!-- Search Controls -->
+            <div class="search-controls">
+              <h3 class="section-title">Search Configuration</h3>
+              
+              <!-- Time Range -->
+              <div class="time-range-section">
+                <label for="time-range-earliest">Time Range:</label>
+                <div class="time-range-inputs">
+                  <input type="text" id="time-range-earliest" class="time-range-input" value="-24h@h" placeholder="Earliest time" />
+                  <input type="text" id="time-range-latest" class="time-range-input" value="now" placeholder="Latest time" />
+                </div>
+              </div>
+              
+              <!-- Search Button -->
+              <button id="execute-search-btn" class="search-button" disabled>
+                <i class="icon-search"></i> Execute Search
+              </button>
+            </div>
+            
+            <!-- Export Options -->
+            <div class="export-section">
+              <h3 class="section-title">Export Options</h3>
+              <div class="action-buttons">
+                <button id="export-results-btn" class="btn btn-outline" disabled>
+                  <i class="icon-export"></i> Export Results
+                </button>
+                <button id="export-model-btn" class="btn btn-outline" disabled>
+                  <i class="icon-download"></i> Export Model
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Main Content -->
+          <div class="data-explorer-content">
+            <!-- Loading Indicator -->
+            <div id="loading-indicator" class="loading-indicator">
+              <div class="loading-spinner"></div>
+              <div class="loading-text">Executing search...</div>
+            </div>
+            
+            <!-- Search Results -->
+            <div id="search-results-section" class="results-container" style="display: none;">
+              <div class="results-header">
+                <h3 class="results-title">Search Results</h3>
+                <div id="results-count" class="results-count"></div>
+              </div>
+              
+              <div class="table-container">
+                <div id="search-results-container">
+                  <div class="text-center text-muted">Execute a search to view results</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Visualization Section -->
+  <row>
+    <panel>
+      <title>Data Model Visualizations</title>
+      <html>
+        <div class="visualization-container">
+          <div class="visualization-header">
+            <h3 class="visualization-title">Field Coverage Analysis</h3>
+            <div class="chart-controls">
+              <button class="chart-control active" data-chart-type="bar">Bar Chart</button>
+              <button class="chart-control" data-chart-type="pie">Pie Chart</button>
+              <button class="chart-control" data-chart-type="spider">Spider Chart</button>
+              <button class="chart-control" data-chart-type="heatmap">Heatmap</button>
+            </div>
+          </div>
+          
+          <div id="field-coverage-chart" class="chart-container">
+            <div class="text-center text-muted mt-5">
+              <p>Select a data model and execute a search to view field coverage visualizations</p>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Compliance Analysis Section -->
+  <row>
+    <panel>
+      <title>CIM Compliance Analysis</title>
+      <html>
+        <div class="visualization-container">
+          <div class="visualization-header">
+            <h3 class="visualization-title">Compliance Status</h3>
+            <div id="compliance-summary" class="mb-3">
+              <div class="text-muted">Run compliance analysis to view results</div>
+            </div>
+          </div>
+          
+          <div id="compliance-chart" class="chart-container">
+            <div class="text-center text-muted mt-5">
+              <p>Compliance analysis will appear here after executing a search</p>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Advanced Analytics Section -->
+  <row>
+    <panel>
+      <title>Advanced Analytics</title>
+      <html>
+        <div class="visualization-container">
+          <div class="visualization-header">
+            <h3 class="visualization-title">Data Model Relationships</h3>
+            <p class="text-muted">Interactive visualization of relationships between data models and fields</p>
+          </div>
+          
+          <div id="relationships-chart" class="chart-container">
+            <div class="text-center text-muted mt-5">
+              <p>Data model relationship diagram will be generated based on your analysis</p>
+            </div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Search Templates Section -->
+  <row>
+    <panel>
+      <title>Search Templates</title>
+      <html>
+        <div class="data-explorer-content">
+          <h3 class="section-title">Pre-built Search Templates</h3>
+          <p class="text-muted mb-4">Quick access to common CIM analysis searches</p>
+          
+          <div class="search-templates">
+            <div class="action-buttons">
+              <button class="btn btn-primary" data-template="fieldAnalysis">Field Analysis</button>
+              <button class="btn btn-primary" data-template="complianceCheck">Compliance Check</button>
+              <button class="btn btn-primary" data-template="topValues">Top Values</button>
+              <button class="btn btn-primary" data-template="timeseriesAnalysis">Time Series</button>
+              <button class="btn btn-primary" data-template="fieldValidation">Field Validation</button>
+            </div>
+          </div>
+          
+          <div id="template-results" class="mt-4" style="display: none;">
+            <h4>Template Search Results</h4>
+            <div id="template-results-container"></div>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+  
+  <!-- Custom JavaScript Initialization -->
+  <row>
+    <panel>
+      <html>
+        <script type="text/javascript">
+          require([
+            'jquery',
+            'splunkjs/mvc/simplexml/ready!'
+          ], function($, Ready) {
+            // Initialize data explorer when the dashboard is ready
+            console.log('CIM Data Explorer dashboard loaded');
+            
+            // Add event listeners for template buttons
+            $('.action-buttons').on('click', '[data-template]', function(e) {
+              e.preventDefault();
+              const templateName = $(this).data('template');
+              const dataModel = $('#data-model-selector').val();
+              
+              if (!dataModel) {
+                alert('Please select a data model first');
+                return;
+              }
+              
+              if (window.dataExplorerApp) {
+                window.dataExplorerApp.searchEngine.executeTemplateSearch(templateName, {
+                  modelName: dataModel,
+                  limit: 1000,
+                  maxvals: 15
+                }).then(function(results) {
+                  $('#template-results').show();
+                  $('#template-results-container').html(
+                    window.dataExplorerApp.generateResultsTable(results.results)
+                  );
+                }).catch(function(error) {
+                  console.error('Template search failed:', error);
+                  alert('Search failed: ' + error.error);
+                });
+              }
+            });
+            
+            // Add event listeners for chart controls
+            $('.chart-controls').on('click', '.chart-control', function(e) {
+              e.preventDefault();
+              $('.chart-control').removeClass('active');
+              $(this).addClass('active');
+              
+              const chartType = $(this).data('chart-type');
+              // Trigger chart type change
+              if (window.dataExplorerApp) {
+                window.dataExplorerApp.updateVisualizationType(chartType);
+              }
+            });
+            
+            // Add field search functionality
+            $('#field-search').on('input', function() {
+              const searchTerm = $(this).val().toLowerCase();
+              $('.field-item').each(function() {
+                const fieldName = $(this).find('.field-name').text().toLowerCase();
+                if (fieldName.includes(searchTerm)) {
+                  $(this).show();
+                } else {
+                  $(this).hide();
+                }
+              });
+            });
+            
+            // Add export functionality
+            $('#export-results-btn').on('click', function() {
+              if (window.dataExplorerApp && window.dataExplorerApp.searchResults) {
+                window.dataExplorerApp.searchEngine.exportToCsv(
+                  window.dataExplorerApp.searchResults.results,
+                  'cim_data_explorer_results.csv'
+                );
+              }
+            });
+            
+            $('#export-model-btn').on('click', function() {
+              const dataModel = $('#data-model-selector').val();
+              if (dataModel && window.dataExplorerApp) {
+                window.dataExplorerApp.dataModelManager.exportDataModelInfo(dataModel, 'csv')
+                  .then(function(csvData) {
+                    const blob = new Blob([csvData], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = dataModel + '_model_export.csv';
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                  });
+              }
+            });
+          });
+        </script>
+      </html>
+    </panel>
+  </row>
+</form>
